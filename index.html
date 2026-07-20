@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SmartEmotion AI — Klasifikasi Ekspresi Wajah Berbasis AI</title>
+<meta name="description" content="SmartEmotion AI mengklasifikasikan gambar wajah menjadi Ekspresi Senyum atau Ekspresi Marah menggunakan Google Teachable Machine sebagai media pembelajaran AI." />
+
+<!-- Font Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome (ikon) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<!-- AOS (Animate On Scroll) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+<!-- CSS utama -->
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ==================== LOADING AI OVERLAY ====================
+     Tampil saat model Teachable Machine sedang dimuat pertama kali -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="ai-spinner"></div>
+  <p id="loadingText">Memuat model AI SmartEmotion...</p>
+</div>
+
+<!-- ==================== 1. NAVBAR ==================== -->
+<header class="navbar" id="navbar">
+  <div class="container">
+    <a href="#home" class="navbar-brand">
+      <span class="brand-icon"><i class="fa-solid fa-face-smile-beam"></i></span>
+      SmartEmotion AI
+    </a>
+
+    <nav class="navbar-links" id="navbarLinks">
+      <a href="#home">Home</a>
+      <a href="#edukasi">Edukasi</a>
+      <a href="#cara-kerja">Cara Kerja AI</a>
+      <a href="#deteksi" class="navbar-cta">Deteksi AI</a>
+      <a href="#perbandingan">Perbandingan</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+
+    <button class="navbar-toggle" id="navbarToggle" aria-label="Buka menu navigasi">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== 2. HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div data-aos="fade-up">
+        <span class="hero-eyebrow"><i class="fa-solid fa-microchip"></i> Artificial Intelligence · Image Classification</span>
+        <h1>Kenali <span class="accent">Ekspresi Wajah</span> dengan Bantuan AI</h1>
+        <p>
+          Website berbasis Artificial Intelligence untuk mengklasifikasikan gambar wajah
+          menjadi kategori <strong>Ekspresi Senyum</strong> atau <strong>Ekspresi Marah</strong>
+          menggunakan model Google Teachable Machine — sebagai media pembelajaran klasifikasi citra.
+        </p>
+        <div class="hero-actions">
+          <a href="#deteksi" class="btn btn-primary"><i class="fa-solid fa-camera-retro"></i> Mulai Deteksi</a>
+          <a href="#cara-kerja" class="btn btn-outline"><i class="fa-solid fa-book-open"></i> Pelajari Lebih Lanjut</a>
+        </div>
+      </div>
+
+      <div class="hero-illustration" data-aos="zoom-in" data-aos-delay="150">
+        <div class="core-orb"><i class="fa-solid fa-brain"></i></div>
+        <div class="face-card smile">
+          <div style="font-size:2.4rem;">😊</div>
+          <div class="face-label">Ekspresi Senyum</div>
+        </div>
+        <div class="face-card angry">
+          <div style="font-size:2.4rem;">😠</div>
+          <div class="face-label">Ekspresi Marah</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. EDUKASI ==================== -->
+  <section class="section section-alt" id="edukasi">
+    <div class="container">
+      <span class="section-eyebrow" data-aos="fade-up"><i class="fa-solid fa-graduation-cap"></i> Edukasi</span>
+      <h2 class="section-title" data-aos="fade-up">Mengenal Dua Ekspresi Wajah</h2>
+      <p class="section-desc" data-aos="fade-up">
+        Sebelum mencoba fitur deteksi, kenali dulu karakteristik umum dari masing-masing ekspresi
+        yang dapat dikenali oleh model AI ini.
+      </p>
+
+      <div class="edu-grid">
+        <div class="edu-card" data-aos="fade-up">
+          <div class="edu-icon">😊</div>
+          <h3>Ekspresi Senyum</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle"></i> Menunjukkan kesan ramah dan positif.</li>
+            <li><i class="fa-solid fa-circle"></i> Umumnya ditandai dengan sudut bibir terangkat.</li>
+            <li><i class="fa-solid fa-circle"></i> Mata dapat terlihat lebih rileks atau sedikit menyipit.</li>
+            <li><i class="fa-solid fa-circle"></i> Sering digunakan dalam komunikasi sosial.</li>
+            <li><i class="fa-solid fa-circle"></i> Dapat mencerminkan kebahagiaan atau keramahan.</li>
+          </ul>
+        </div>
+
+        <div class="edu-card angry" data-aos="fade-up" data-aos-delay="120">
+          <div class="edu-icon">😠</div>
+          <h3>Ekspresi Marah</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle"></i> Alis cenderung mengerut.</li>
+            <li><i class="fa-solid fa-circle"></i> Tatapan mata tampak lebih tajam.</li>
+            <li><i class="fa-solid fa-circle"></i> Bibir dapat mengatup rapat atau menegang.</li>
+            <li><i class="fa-solid fa-circle"></i> Wajah terlihat lebih tegas.</li>
+            <li><i class="fa-solid fa-circle"></i> Ekspresi ini dapat muncul karena berbagai situasi dan tidak selalu mencerminkan kondisi emosional secara keseluruhan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CARA KERJA AI ==================== -->
+  <section class="section" id="cara-kerja">
+    <div class="container">
+      <span class="section-eyebrow" data-aos="fade-up"><i class="fa-solid fa-diagram-project"></i> Cara Kerja</span>
+      <h2 class="section-title" data-aos="fade-up">Bagaimana AI Memprediksi Ekspresi Wajah?</h2>
+      <p class="section-desc" data-aos="fade-up">Empat langkah sederhana yang terjadi di balik layar setiap kali Anda melakukan deteksi.</p>
+
+      <div class="flow-diagram">
+        <div class="flow-step" data-aos="fade-up">
+          <span class="flow-num">01</span>
+          <div class="flow-icon"><i class="fa-solid fa-upload"></i></div>
+          <h4>Upload Foto</h4>
+          <p>Pengguna mengunggah gambar wajah atau mengambil foto langsung lewat kamera.</p>
+        </div>
+        <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+        <div class="flow-step" data-aos="fade-up" data-aos-delay="100">
+          <span class="flow-num">02</span>
+          <div class="flow-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <h4>AI Menganalisis Gambar</h4>
+          <p>Gambar diubah menjadi data tensor lalu diproses oleh TensorFlow.js di browser.</p>
+        </div>
+        <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+        <div class="flow-step" data-aos="fade-up" data-aos-delay="200">
+          <span class="flow-num">03</span>
+          <div class="flow-icon"><i class="fa-solid fa-diagram-next"></i></div>
+          <h4>Model Teachable Machine</h4>
+          <p>Model yang telah dilatih menghitung probabilitas tiap kelas ekspresi wajah.</p>
+        </div>
+        <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+        <div class="flow-step" data-aos="fade-up" data-aos-delay="300">
+          <span class="flow-num">04</span>
+          <div class="flow-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+          <h4>Hasil Prediksi Ditampilkan</h4>
+          <p>Kategori ekspresi dan tingkat keyakinan AI ditampilkan secara instan kepada pengguna.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5 & 6. DETEKSI AI + HASIL PREDIKSI ==================== -->
+  <section class="section section-alt" id="deteksi">
+    <div class="container">
+      <span class="section-eyebrow" data-aos="fade-up"><i class="fa-solid fa-wand-magic-sparkles"></i> Coba Sekarang</span>
+      <h2 class="section-title" data-aos="fade-up">Deteksi Ekspresi Wajah</h2>
+      <p class="section-desc" data-aos="fade-up">Unggah gambar wajah atau gunakan kamera langsung, lalu klik "Prediksi Sekarang" untuk melihat hasil klasifikasi AI.</p>
+
+      <div class="detect-grid">
+        <!-- ---- Panel Input ---- -->
+        <div class="detect-panel" data-aos="fade-up">
+          <div class="input-tabs">
+            <button id="tabUploadBtn" class="active"><i class="fa-solid fa-image"></i> Upload Gambar</button>
+            <button id="tabCameraBtn"><i class="fa-solid fa-camera"></i> Kamera</button>
+          </div>
+
+          <!-- Upload Gambar -->
+          <div id="uploadSection">
+            <div class="dropzone" id="dropzone">
+              <div class="drop-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <p><strong>Klik untuk memilih gambar</strong> atau seret & lepas di sini</p>
+              <p style="margin-top:6px; font-size:0.78rem;">Format: JPG, JPEG, PNG</p>
+            </div>
+            <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+
+            <div class="preview-wrap" id="previewWrap">
+              <img id="previewImg" alt="Preview gambar wajah yang diunggah" />
+            </div>
+
+            <div class="detect-controls">
+              <button class="btn btn-primary btn-block" id="btnPredict">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Prediksi Sekarang
+              </button>
+            </div>
+            <div class="detect-controls" style="margin-top:8px;">
+              <button class="btn btn-outline btn-sm" id="btnResetUpload"><i class="fa-solid fa-rotate-left"></i> Ganti Gambar</button>
+            </div>
+          </div>
+
+          <!-- Kamera Langsung -->
+          <div id="cameraSection" style="display:none;">
+            <div class="camera-frame">
+              <span class="live-dot" id="liveDot"><span></span> LIVE</span>
+              <video id="camVideo" autoplay playsinline style="display:none;"></video>
+              <div class="camera-placeholder" id="camPlaceholder">
+                <i class="fa-solid fa-camera"></i>
+                Kamera belum aktif. Klik "Aktifkan Kamera" untuk memulai.
+              </div>
+            </div>
+
+            <div class="detect-controls">
+              <button class="btn btn-primary btn-sm" id="btnStartCam"><i class="fa-solid fa-video"></i> Aktifkan Kamera</button>
+              <button class="btn btn-outline btn-sm" id="btnStopCam" disabled><i class="fa-solid fa-video-slash"></i> Matikan Kamera</button>
+            </div>
+            <div class="detect-controls" style="margin-top:10px;">
+              <button class="btn btn-yellow btn-block" id="btnCapture" disabled>
+                <i class="fa-solid fa-camera-retro"></i> Ambil Foto &amp; Prediksi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Panel Hasil Prediksi ---- -->
+        <div class="detect-panel result-panel" data-aos="fade-up" data-aos-delay="120">
+          <h3 style="font-size:1.1rem; margin-bottom:20px;"><i class="fa-solid fa-square-poll-vertical"></i> Hasil Prediksi AI</h3>
+
+          <div class="result-placeholder" id="resultPlaceholder">
+            <i class="fa-solid fa-face-meh"></i>
+            <p>Belum ada hasil. Unggah gambar wajah atau gunakan kamera untuk memulai deteksi.</p>
+          </div>
+
+          <div class="result-content" id="resultContent">
+            <div class="result-top">
+              <div class="circular-percentage">
+                <svg viewBox="0 0 130 130">
+                  <circle class="bg-ring" cx="65" cy="65" r="55"></circle>
+                  <circle class="fg-ring" id="fgRing" cx="65" cy="65" r="55"></circle>
+                </svg>
+                <div class="cp-label">
+                  <span class="cp-value" id="cpValue">0%</span>
+                  <span class="cp-sub">Keyakinan</span>
+                </div>
+              </div>
+              <div style="flex:1; min-width:180px;">
+                <div class="result-category" id="resultCategory"></div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-info-box" id="resultInfoBox">
+              <i class="fa-solid fa-circle-info"></i>
+              <span id="resultInfoText"></span>
+            </div>
+
+            <div class="disclaimer-box">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Disclaimer: Hasil AI hanya merupakan klasifikasi gambar berdasarkan model Google Teachable Machine, bukan analisis psikologis maupun diagnosis kondisi emosional apa pun.</span>
+            </div>
+
+            <div class="class-breakdown" id="classBreakdown"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. PERBANDINGAN ==================== -->
+  <section class="section" id="perbandingan">
+    <div class="container">
+      <span class="section-eyebrow" data-aos="fade-up"><i class="fa-solid fa-table-list"></i> Perbandingan</span>
+      <h2 class="section-title" data-aos="fade-up">Ekspresi Senyum vs Ekspresi Marah</h2>
+      <p class="section-desc" data-aos="fade-up">Ringkasan perbedaan karakteristik visual antara dua ekspresi yang dikenali model AI.</p>
+
+      <div class="compare-table-wrap" data-aos="fade-up">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>😊 Ekspresi Senyum</th>
+              <th>😠 Ekspresi Marah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Sudut Bibir</td><td>Terangkat</td><td>Menegang atau menurun</td></tr>
+            <tr><td>Mata</td><td>Rileks</td><td>Tatapan lebih tajam</td></tr>
+            <tr><td>Alis</td><td>Cenderung normal</td><td>Sering mengerut</td></tr>
+            <tr><td>Kesan Umum</td><td>Ramah dan positif</td><td>Tegas atau kesal</td></tr>
+            <tr><td>Penggunaan AI</td><td>Klasifikasi gambar</td><td>Klasifikasi gambar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. TENTANG ==================== -->
+  <section class="section section-alt" id="tentang">
+    <div class="container">
+      <span class="section-eyebrow" data-aos="fade-up"><i class="fa-solid fa-circle-info"></i> Tentang</span>
+      <h2 class="section-title" data-aos="fade-up">Tentang SmartEmotion AI</h2>
+
+      <div class="about-box" data-aos="fade-up">
+        <div class="about-icon"><i class="fa-solid fa-brain"></i></div>
+        <p>
+          <strong>SmartEmotion AI</strong> merupakan website berbasis Artificial Intelligence yang
+          memanfaatkan Google Teachable Machine untuk mengklasifikasikan gambar wajah berdasarkan
+          ekspresi Senyum dan Marah sebagai media pembelajaran pada mata kuliah Artificial Intelligence.
+          Website ini bertujuan memberikan edukasi mengenai penerapan AI dalam klasifikasi citra dan
+          <strong>tidak digunakan untuk menganalisis kondisi psikologis maupun emosi seseorang secara menyeluruh.</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== 9. FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><i class="fa-solid fa-face-smile-beam"></i> SmartEmotion AI</div>
+        <p style="font-size:0.88rem; max-width:420px;">
+          Media pembelajaran klasifikasi citra berbasis Artificial Intelligence menggunakan
+          Google Teachable Machine &amp; TensorFlow.js.
+        </p>
+      </div>
+      <div class="footer-info">
+        <!-- Ganti data di bawah ini sesuai identitas Anda -->
+        <p><strong>Nama Pengembang:</strong> [Nama Anda]</p>
+        <p><strong>Program Studi:</strong> [Program Studi Anda]</p>
+        <p><strong>Mata Kuliah:</strong> Artificial Intelligence</p>
+        <p><strong>Universitas:</strong> [Nama Universitas Anda]</p>
+        <p><strong>Tahun Pembuatan:</strong> 2026</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>&copy; 2026 SmartEmotion AI. Seluruh hak cipta dilindungi.</span>
+      <span>Dibuat untuk keperluan pembelajaran Artificial Intelligence.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== LIBRARY EKSTERNAL ==================== -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Script aplikasi -->
+<script src="script.js"></script>
+</body>
+</html>

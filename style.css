@@ -1,0 +1,833 @@
+/* =========================================================================
+   SmartEmotion AI — style.css
+   Semua styling website dalam satu file, disusun per-bagian agar mudah
+   dipelajari. Cari komentar bernomor untuk lompat ke bagian yang dicari.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. DESIGN TOKENS (variabel warna, font, ukuran)
+   ------------------------------------------------------------------------- */
+:root {
+  --navy: #1E3A5F;
+  --navy-soft: #2C4E7A;
+  --sky: #4DA8DA;
+  --sky-light: #EAF6FC;
+  --white: #FFFFFF;
+  --gray-bg: #F4F6F8;
+  --yellow: #FFD166;
+  --text-main: #22303F;
+  --text-muted: #64748B;
+  --danger: #E63946;
+  --danger-bg: #FDECEE;
+
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 8px 30px rgba(30, 58, 95, 0.08);
+  --shadow-hover: 0 16px 40px rgba(30, 58, 95, 0.16);
+  --transition: all 0.3s ease;
+  --navbar-h: 76px;
+}
+
+/* -------------------------------------------------------------------------
+   2. RESET DASAR
+   ------------------------------------------------------------------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: var(--gray-bg);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--navy); line-height: 1.3; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { font-family: var(--font-body); cursor: pointer; border: none; }
+
+.container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+.section { padding: 90px 0; }
+.section-alt { background: var(--white); }
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sky);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  margin-bottom: 14px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin-bottom: 46px;
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* -------------------------------------------------------------------------
+   3. NAVBAR (sticky + glassmorphism)
+   ------------------------------------------------------------------------- */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: var(--navbar-h);
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(30, 58, 95, 0.08);
+  transition: var(--transition);
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-soft);
+}
+
+.navbar .container { display: flex; align-items: center; justify-content: space-between; }
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+
+.navbar-brand .brand-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.navbar-links { display: flex; align-items: center; gap: 4px; }
+
+.navbar-links a {
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  background: var(--sky-light);
+  color: var(--navy);
+}
+
+.navbar-cta {
+  padding: 10px 20px !important;
+  background: var(--navy);
+  color: #fff !important;
+  border-radius: 20px;
+}
+.navbar-cta:hover { background: var(--sky) !important; color: #fff !important; }
+
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  padding: 8px;
+}
+.navbar-toggle span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; }
+
+/* -------------------------------------------------------------------------
+   4. BUTTONS
+   ------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(30, 58, 95, 0.28);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(30, 58, 95, 0.36); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+.btn-outline:hover { background: var(--navy); color: #fff; }
+
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--navy);
+  box-shadow: 0 10px 22px rgba(255, 209, 102, 0.4);
+}
+.btn-yellow:hover { transform: translateY(-3px); }
+
+.btn-block { width: 100%; padding: 17px 30px; font-size: 1.02rem; }
+.btn-sm { padding: 10px 18px; font-size: 0.85rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+/* Efek ripple sederhana saat tombol diklik */
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------
+   5. HERO SECTION
+   ------------------------------------------------------------------------- */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--navbar-h);
+  background:
+    radial-gradient(circle at 10% 20%, rgba(77, 168, 218, 0.14), transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(255, 209, 102, 0.18), transparent 40%),
+    var(--gray-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--sky-light);
+  color: var(--navy);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  margin-bottom: 20px;
+}
+
+.hero h1 .accent {
+  background: linear-gradient(90deg, var(--navy), var(--sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 540px;
+  margin-bottom: 34px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Ilustrasi wajah senyum & marah di hero, dibuat pakai SVG murni */
+.hero-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.face-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 22px;
+  text-align: center;
+  width: 190px;
+}
+
+.face-card .face-label {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+
+.face-card.smile { top: 8%; left: 2%; animation: floatY 4s ease-in-out infinite; }
+.face-card.angry { bottom: 6%; right: 0%; animation: floatY 4.5s ease-in-out infinite 0.4s; }
+
+.hero-illustration .core-orb {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 3.6rem;
+  box-shadow: 0 30px 60px rgba(30, 58, 95, 0.3);
+  animation: floatY 5s ease-in-out infinite;
+}
+
+/* -------------------------------------------------------------------------
+   6. EDUKASI (2 CARD)
+   ------------------------------------------------------------------------- */
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+.edu-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-soft);
+  border-top: 4px solid var(--sky);
+  transition: var(--transition);
+}
+
+.edu-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+
+.edu-card.angry { border-top-color: var(--danger); }
+
+.edu-card .edu-icon {
+  width: 62px; height: 62px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  background: var(--sky-light);
+  margin-bottom: 18px;
+}
+
+.edu-card.angry .edu-icon { background: var(--danger-bg); }
+
+.edu-card h3 { font-size: 1.25rem; margin-bottom: 16px; }
+
+.edu-card ul { display: flex; flex-direction: column; gap: 11px; }
+
+.edu-card li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.edu-card li i { color: var(--sky); margin-top: 4px; font-size: 0.8rem; }
+.edu-card.angry li i { color: var(--danger); }
+
+/* -------------------------------------------------------------------------
+   7. CARA KERJA AI (diagram)
+   ------------------------------------------------------------------------- */
+.flow-diagram {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.flow-step {
+  flex: 1;
+  min-width: 200px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  transition: var(--transition);
+}
+
+.flow-step:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+.flow-step .flow-num {
+  position: absolute;
+  top: 14px; left: 18px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sky);
+}
+
+.flow-step .flow-icon {
+  width: 60px; height: 60px;
+  margin: 6px auto 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+
+.flow-step h4 { font-size: 1rem; margin-bottom: 8px; }
+.flow-step p { color: var(--text-muted); font-size: 0.85rem; }
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  color: var(--sky);
+  font-size: 1.4rem;
+}
+
+/* -------------------------------------------------------------------------
+   8. DETEKSI AI
+   ------------------------------------------------------------------------- */
+.detect-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.detect-panel {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.input-tabs {
+  display: inline-flex;
+  background: var(--gray-bg);
+  padding: 5px;
+  border-radius: 40px;
+  margin-bottom: 22px;
+  gap: 4px;
+}
+
+.input-tabs button {
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.input-tabs button.active {
+  background: var(--navy);
+  color: #fff;
+}
+
+.dropzone {
+  border: 2px dashed rgba(30, 58, 95, 0.25);
+  border-radius: var(--radius-md);
+  padding: 46px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--sky-light);
+}
+
+.dropzone:hover, .dropzone.drag-over {
+  border-color: var(--sky);
+  background: #DCF0FA;
+}
+
+.dropzone .drop-icon {
+  width: 60px; height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--sky);
+  font-size: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.dropzone p { color: var(--text-muted); font-size: 0.9rem; }
+.dropzone p strong { color: var(--navy); }
+
+.camera-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--navy);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.camera-frame video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-placeholder { color: rgba(255,255,255,0.6); text-align: center; padding: 20px; font-size: 0.88rem; }
+.camera-placeholder i { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+
+.live-dot {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+.live-dot.show { display: inline-flex; }
+.live-dot span { width: 7px; height: 7px; background: #fff; border-radius: 50%; animation: pulse 1.2s infinite; }
+
+.preview-wrap { position: relative; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 16px; display: none; }
+.preview-wrap img { width: 100%; max-height: 320px; object-fit: contain; background: var(--gray-bg); }
+
+.detect-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+
+/* -------------------------------------------------------------------------
+   9. HASIL PREDIKSI
+   ------------------------------------------------------------------------- */
+.result-panel { min-height: 280px; }
+
+.result-placeholder {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.result-placeholder i { font-size: 2.6rem; margin-bottom: 12px; display: block; color: var(--sky); }
+
+.result-content { display: none; animation: fadeUp 0.5s ease both; }
+.result-content.show { display: block; }
+
+.result-top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* Circular percentage dibuat dengan SVG */
+.circular-percentage { position: relative; width: 130px; height: 130px; flex-shrink: 0; }
+.circular-percentage svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.circular-percentage circle {
+  fill: none;
+  stroke-width: 10;
+}
+.circular-percentage .bg-ring { stroke: var(--gray-bg); }
+.circular-percentage .fg-ring {
+  stroke: var(--sky);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.circular-percentage .cp-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.circular-percentage .cp-value { font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+.circular-percentage .cp-sub { font-size: 0.7rem; color: var(--text-muted); }
+
+.result-category {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.result-category .emoji { font-size: 1.7rem; margin-right: 8px; }
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--gray-bg);
+  border-radius: 30px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 30px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--navy), var(--sky));
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.result-info-box {
+  background: var(--sky-light);
+  border-left: 4px solid var(--sky);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  display: flex;
+  gap: 12px;
+}
+.result-info-box.angry { background: var(--danger-bg); border-left-color: var(--danger); }
+.result-info-box i { margin-top: 3px; color: var(--sky); }
+.result-info-box.angry i { color: var(--danger); }
+
+.disclaimer-box {
+  background: #FFF8E8;
+  border: 1px dashed var(--yellow);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 0.82rem;
+  color: #8A6D1D;
+  display: flex;
+  gap: 10px;
+}
+.disclaimer-box i { color: var(--yellow); margin-top: 2px; }
+
+.class-breakdown { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+.class-breakdown .cb-row-top { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; }
+.class-breakdown .cb-row-top .label { font-weight: 600; }
+.class-breakdown .cb-row-top .value { color: var(--text-muted); }
+
+/* -------------------------------------------------------------------------
+   10. PERBANDINGAN (TABEL)
+   ------------------------------------------------------------------------- */
+.compare-table-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-soft);
+}
+
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+
+thead { background: linear-gradient(135deg, var(--navy), var(--sky)); }
+thead th { color: #fff; text-align: left; padding: 16px 20px; font-size: 0.85rem; font-weight: 600; }
+
+tbody td { padding: 16px 20px; font-size: 0.92rem; border-bottom: 1px solid var(--gray-bg); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--sky-light); }
+tbody td:first-child { font-weight: 600; color: var(--navy); }
+
+/* -------------------------------------------------------------------------
+   11. TENTANG
+   ------------------------------------------------------------------------- */
+.about-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.about-box .about-icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.about-box p { color: var(--text-muted); }
+
+/* -------------------------------------------------------------------------
+   12. LOADING AI (overlay & inline)
+   ------------------------------------------------------------------------- */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(244, 246, 248, 0.95);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  transition: opacity 0.3s ease;
+}
+.loading-overlay.hidden { opacity: 0; pointer-events: none; }
+
+.ai-spinner {
+  width: 60px; height: 60px;
+  border: 5px solid var(--sky-light);
+  border-top-color: var(--navy);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-overlay p { color: var(--text-muted); font-weight: 500; }
+
+.spinner-sm {
+  width: 18px; height: 18px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+/* -------------------------------------------------------------------------
+   13. TOAST / ALERT
+   ------------------------------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  top: 96px; right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 340px;
+}
+
+.toast {
+  background: var(--white);
+  border-left: 4px solid var(--sky);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+  padding: 14px 16px;
+  font-size: 0.87rem;
+  display: flex;
+  gap: 10px;
+  animation: slideIn 0.3s ease both;
+}
+.toast.error { border-left-color: var(--danger); }
+.toast.success { border-left-color: var(--sky); }
+.toast strong { display: block; margin-bottom: 2px; color: var(--navy); }
+
+/* -------------------------------------------------------------------------
+   14. FOOTER
+   ------------------------------------------------------------------------- */
+.footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.75);
+  padding: 50px 0 26px;
+}
+
+.footer-brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 22px;
+}
+
+.footer-info p { font-size: 0.88rem; margin-bottom: 6px; }
+.footer-info p strong { color: #fff; }
+
+.footer-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
+
+/* -------------------------------------------------------------------------
+   15. KEYFRAMES / ANIMASI
+   ------------------------------------------------------------------------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes rippleAnim { to { transform: scale(3); opacity: 0; } }
+
+/* -------------------------------------------------------------------------
+   16. RESPONSIVE (mobile-first: aturan di bawah menimpa untuk layar besar
+   sudah cukup lewat max-width breakpoints berikut)
+   ------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .hero .container { grid-template-columns: 1fr; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .hero-illustration { margin-top: 30px; min-height: 320px; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .detect-grid { grid-template-columns: 1fr; }
+  .about-box { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .navbar-links {
+    position: fixed;
+    top: var(--navbar-h); left: 0; right: 0;
+    background: var(--white);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 20px 22px;
+    display: none;
+    box-shadow: var(--shadow-soft);
+    gap: 4px;
+  }
+  .navbar-links.open { display: flex; }
+  .navbar-links a { width: 100%; text-align: center; }
+  .navbar-toggle { display: flex; }
+
+  .section { padding: 64px 0; }
+  .hero { min-height: auto; padding-bottom: 60px; }
+  .hero-actions { flex-direction: column; }
+
+  .flow-diagram { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); padding: 6px 0; }
+
+  .face-card { position: static; width: 100%; margin-bottom: 14px; }
+  .hero-illustration { flex-direction: column; }
+  .core-orb { display: none; }
+
+  .result-top { flex-direction: column; align-items: flex-start; }
+
+  .toast-container { left: 16px; right: 16px; max-width: none; }
+}
